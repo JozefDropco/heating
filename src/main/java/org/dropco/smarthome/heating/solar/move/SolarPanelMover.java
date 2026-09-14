@@ -45,7 +45,7 @@ public class SolarPanelMover implements Mover {
             PosDiff diff = calculateDifference(position, currentPositionSupplier.get());
             if (diff.getHor() == 0 && diff.getVert() == 0) return;
             int absHorizontal = abs(diff.getHor());
-            LOGGER.info("Posun o [hor=" + diff.getHor() + ", vert=" + diff.getVert() + "]");
+            LOGGER.fine("Posun o [hor=" + diff.getHor() + ", vert=" + diff.getVert() + "]");
             if (absHorizontal > 0) {
                 Movement horMovement = getHorMovement(diff);
                 horizontalMove.moveTo(horMovement, diff.getHor());

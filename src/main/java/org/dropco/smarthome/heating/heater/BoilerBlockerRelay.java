@@ -26,10 +26,10 @@ public class BoilerBlockerRelay {
             lock.lock();
             try {
                 commandExecutor.accept(BOILER_BLOCK_PIN7, true);
-                logger.log(Level.INFO, "Nastavujem PIN7 na 1");
+                logger.log(Level.FINE, "Nastavujem PIN7 na 1");
                 Thread.sleep(1000);
                 commandExecutor.accept(BOILER_BLOCK_PIN7, false);
-                logger.log(Level.INFO, "Nastavujem PIN7 na 0");
+                logger.log(Level.FINE, "Nastavujem PIN7 na 0");
 
             } catch (InterruptedException e) {
                 logger.log(Level.SEVERE, "Sleep interrupted");
@@ -44,16 +44,16 @@ public class BoilerBlockerRelay {
             lock.lock();
             try {
                 commandExecutor.accept(BOILER_BLOCK_PIN8, true);
-                logger.log(Level.INFO, "Nastavujem PIN8 na 1");
+                logger.log(Level.FINE, "Nastavujem PIN8 na 1");
                 Thread.sleep(1000);
                 commandExecutor.accept(BOILER_BLOCK_PIN7, true);
-                logger.log(Level.INFO, "Nastavujem PIN7na 1");
+                logger.log(Level.FINE, "Nastavujem PIN7na 1");
                 Thread.sleep(1000);
                 commandExecutor.accept(BOILER_BLOCK_PIN7, false);
-                logger.log(Level.INFO, "Nastavujem PIN7 na 0");
+                logger.log(Level.FINE, "Nastavujem PIN7 na 0");
                 Thread.sleep(1000);
                 commandExecutor.accept(BOILER_BLOCK_PIN8, false);
-                logger.log(Level.INFO, "Nastavujem PIN8 na 0");
+                logger.log(Level.FINE, "Nastavujem PIN8 na 0");
             } catch (InterruptedException e) {
                 logger.log(Level.SEVERE, "Sleep interrupted");
             } finally {

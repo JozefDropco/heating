@@ -28,7 +28,7 @@ public class HeatingConfiguration {
     public static void start() {
         SolarHeatingSchedule currentRecord = Db.applyDao(new HeatingDao(),HeatingDao::getCurrentRecord);
         HeatingConfiguration.CURRENT_RECORD.set(currentRecord);
-        Logger.getLogger(HeatingConfiguration.class.getName()).info(currentRecord.toString());
+        Logger.getLogger(HeatingConfiguration.class.getName()).fine(currentRecord.toString());
         subscribers.forEach(subs-> subs.accept(currentRecord));
         SolarHeatingSchedule nextRecord = Db.applyDao(new HeatingDao(),HeatingDao::getNextRecord);
         LocalTime nextFromTime = nextRecord.getFromTime().plusSeconds(30);

@@ -59,7 +59,7 @@ public class HorizontalMove extends Thread {
                 lock.lock();
                 try {
                     if (upd == Update.STOP && movement.get() != null) {
-                        LOGGER.log(Level.INFO, "Spätná väzba nebliká 2 sekundy, zastavujem");
+                        LOGGER.log(Level.FINE, "Spätná väzba nebliká 2 sekundy, zastavujem");
                         Movement movement = this.movement.getAndSet(null);
                         raiseWarningIfNeeded(movement);
                         if (movement != null) setState(movement, false);
@@ -100,7 +100,7 @@ public class HorizontalMove extends Thread {
             this.movement.set(movement);
             remaining.set(limit);
             setState(movement, true);
-            LOGGER.info("Otacanie zapnute "+movement.getName());
+            LOGGER.fine("Otacanie zapnute "+movement.getName());
             feedback.wakeUpWatch();
         } finally {
             lock.unlock();

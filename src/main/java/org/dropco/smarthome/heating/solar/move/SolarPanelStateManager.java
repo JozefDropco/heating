@@ -13,11 +13,7 @@ import org.dropco.smarthome.heating.solar.dto.PositionProcessor;
 import org.dropco.smarthome.heating.solar.dto.SolarPanelStep;
 import org.dropco.smarthome.heating.solar.dto.SolarSchedule;
 
-import java.util.Calendar;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
@@ -249,7 +245,16 @@ public class SolarPanelStateManager {
 
 
     public void dailyReset() {
+        List<Event> events = new ArrayList<>();
+
+        if (currentEvents.contains(Event.PARKING_POSITION)){
+            events.add(Event.PARKING_POSITION);
+        }
+        if (currentEvents.contains(Event.WATER_OVERHEATED)){
+            events.add(Event.WARM_WATER);
+        }
         currentEvents.clear();
+        currentEvents.addAll(events);
         updateEvents();
         beforeFirstMove.set(true);
         todaysSchedule.set(solarScheduleSupplier.get());

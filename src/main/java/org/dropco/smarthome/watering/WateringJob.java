@@ -80,7 +80,7 @@ public class WateringJob implements Runnable {
 
 
     void sleep(long timeInSeconds) throws InterruptedException {
-        LOGGER.log(Level.INFO, "Polievanie " + timeInSeconds + " sekúnd.");
+        LOGGER.log(Level.FINE, "Polievanie " + timeInSeconds + " sekúnd.");
         Thread.sleep(timeInSeconds * 1000);
     }
 
@@ -93,7 +93,7 @@ public class WateringJob implements Runnable {
     void closeOtherZones(String zoneRefCode) {
         Set<NamedPort> allZones = zones.get();
         from(allZones).filter(zone -> !zone.getRefCd().equals(zoneRefCode)).forEach(z -> commandExecutor.accept(z.getRefCd(), false));
-        LOGGER.log(LEVEL, "Ostatné zóny uzatvorené.");
+        LOGGER.log(Level.FINE, "Ostatné zóny uzatvorené.");
     }
 
 
