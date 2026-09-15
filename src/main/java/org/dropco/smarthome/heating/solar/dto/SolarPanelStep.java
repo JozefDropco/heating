@@ -1,5 +1,7 @@
 package org.dropco.smarthome.heating.solar.dto;
 
+import org.dropco.smarthome.heating.solar.move.SolarPanelStateManager;
+
 public class SolarPanelStep {
     private int hour;
     private int minute;

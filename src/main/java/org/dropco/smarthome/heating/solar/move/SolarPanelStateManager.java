@@ -82,7 +82,7 @@ public class SolarPanelStateManager {
                     if (emitEvents) runAwayFromSunPosition();
                     break;
                 case DAY_LIGHT_REACHED:
-                    if (emitEvents) nextTick();
+                    if (emitEvents) nextTick(true);
                     break;
                 case PARKING_POSITION:
                     if (emitEvents && !ServiceMode.isServiceMode()) {
@@ -107,14 +107,15 @@ public class SolarPanelStateManager {
                 case PANEL_OVERHEATED:
                 case WATER_OVERHEATED:
                 case SOLAR_PUMP_MALFUNCTION:
-                    nextTick();
+                    nextTick(false);
                     break;
                 default:
             }
         }
     }
 
-    public void nextTick() {
+    public void nextTick(boolean removeParking) {
+        if (removeParking) currentEvents.remove(Event.PARKING_POSITION);
         if (!ServiceMode.isServiceMode())
             if (!currentEvents.contains(Event.PARKING_POSITION)) {
                 calculatePosition().ifPresent(step -> {
@@ -246,12 +247,14 @@ public class SolarPanelStateManager {
 
     public void dailyReset() {
         List<Event> events = new ArrayList<>();
-
         if (currentEvents.contains(Event.PARKING_POSITION)){
             events.add(Event.PARKING_POSITION);
         }
         if (currentEvents.contains(Event.WATER_OVERHEATED)){
-            events.add(Event.WARM_WATER);
+            events.add(Event.WATER_OVERHEATED);
+        }
+        if (currentEvents.contains(Event.PANEL_OVERHEATED)){
+            events.add(Event.PANEL_OVERHEATED);
         }
         currentEvents.clear();
         currentEvents.addAll(events);

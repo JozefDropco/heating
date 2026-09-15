@@ -64,7 +64,7 @@ public class SolarPanel {
             @Override
             public void run() {
                 panelStateManager.dailyReset();
-                SolarPanel.this.ticker();
+                SolarPanel.this.ticker(true);
                 DayLight.inst().clear();
                 TimerService.scheduleForNextDay("Solar denny reset", this);
             }
@@ -78,10 +78,10 @@ public class SolarPanel {
                 panelStateManager.remove(SolarPanelStateManager.Event.STRONG_WIND);
             }
         });
-        ticker();
+        ticker(false);
         if (DayLight.inst().enoughLight()) panelStateManager.add(SolarPanelStateManager.Event.DAY_LIGHT_REACHED, false);
         if (StrongWind.isWindy()) panelStateManager.add(SolarPanelStateManager.Event.STRONG_WIND, false);
-        panelStateManager.nextTick();
+        panelStateManager.nextTick(true);
     }
 
     private void checkOverHeatedPanel(Double value) {
@@ -111,17 +111,17 @@ public class SolarPanel {
         }
     }
 
-    private void ticker() {
+    private void ticker(boolean removeParking) {
         Optional<SolarPanelStateManager.Record> nextStep = panelStateManager.calculatePosition();
-        if (!nextStep.isPresent()) LOGGER.log(Level.CONFIG, "Žiadny ďaľší posun na tento deň");
+        if (!nextStep.isPresent()) LOGGER.log(Level.FINE, "Žiadny ďaľší posun na tento deň");
         nextStep.ifPresent(step -> {
             if (step.getNextMoveHour() != null) {
                 TimerService.scheduleFor("Solar - ďalší posun", step.getNextMoveHour(), step.getNextMoveMinute(), () -> {
-                    panelStateManager.nextTick();
-                    ticker();
+                    panelStateManager.nextTick(removeParking);
+                    ticker(false);
                 });
             } else {
-                LOGGER.log(Level.CONFIG, "Žiadny ďaľší posun na tento deň");
+                LOGGER.log(Level.FINE, "Žiadny ďaľší posun na tento deň");
             }
         });
     }
