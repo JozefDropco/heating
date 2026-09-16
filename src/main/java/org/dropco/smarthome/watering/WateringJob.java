@@ -17,6 +17,7 @@ public class WateringJob implements Runnable {
     private static final Logger LOGGER = Logger.getLogger(WateringJob.class.getName());
 
     private static final Level LEVEL = Level.INFO;
+    public static Supplier<Long> WATER_PUMP_DELAY = ()-> 5l;
 
     private static Supplier<Set<NamedPort>> zones;
     private static BiConsumer<String, Boolean> commandExecutor;
@@ -58,13 +59,13 @@ public class WateringJob implements Runnable {
             RainSensor.subscribe(rainSubscriber);
             set(record.getZoneRefCode(), !RainSensor.isRaining());
             closeOtherZones(record.getZoneRefCode());
-            sleep(5);
+            sleep(WATER_PUMP_DELAY.get());
             if (!WaterPumpFeedback.getRunning()) {
                 LOGGER.log(Level.INFO, "Čerpadlo nebeží, vypínam zónu " + record.getName());
                 thisThread.interrupt();
             }
             WaterPumpFeedback.subscribe(pumpSubscriber);
-            sleep(record.getTimeInSeconds() - 5);
+            sleep(record.getTimeInSeconds() - WATER_PUMP_DELAY.get());
             set(record.getZoneRefCode(), false);
         } catch (InterruptedException ex) {
             if (!WaterPumpFeedback.getRunning()) {

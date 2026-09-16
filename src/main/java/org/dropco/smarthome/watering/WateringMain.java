@@ -24,6 +24,7 @@ public class WateringMain {
         WaterPumpFeedback.start( Main.pinManager.getInput(WaterPumpFeedback.getMicroServicePinKey()));
         RainSensor.start( Main.pinManager.getInput(RainSensor.getMicroServicePinKey()));
         WateringThreadManager.thresholdTempValue = settingsDao.getDouble("TEMP_THRESHOLD");
+        WateringJob.WATER_PUMP_DELAY = ()-> settingsDao.getLong("WATERING_PUMP_SLEEP_BEFORE_CLOSE");
         WateringJob.setCommandExecutor((key, value) -> {
              Main.pinManager.getOutput(key).setState(value);
         });
