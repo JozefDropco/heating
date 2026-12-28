@@ -51,7 +51,7 @@ public class BoilerBlocker implements Runnable {
                         boilerBlockerRelay.stopBlocking();
                         raiseEvent();
                     } else {
-                        if (!Boiler.getState() && (System.currentTimeMillis() - lastOneTimeStart.get()) > 30000) {
+                        if (!Boiler.getState() && (System.currentTimeMillis() - lastOneTimeStart.get()) > 300000) {
                             oneTimeManual.compareAndSet(true, false);
                             normalFunctioning();
                             LOGGER.info("Jednorázový ohrev vody dokončený");
@@ -103,7 +103,7 @@ public class BoilerBlocker implements Runnable {
     public static void manualOverride() {
         if (oneTimeManual.compareAndSet(false, true)) {
             lastOneTimeStart.set(System.currentTimeMillis());
-            TimerService.schedule("Delayed shutdown of one time manual", () -> update.release(), 35000);
+            TimerService.schedule("Delayed shutdown of one time manual", () -> update.release(), 305000);
             update.release();
         } else {
             if (oneTimeManual.compareAndSet(true, false)) {
