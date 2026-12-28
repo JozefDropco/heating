@@ -1,6 +1,8 @@
 package org.dropco.smarthome.web;
 
 import com.google.gson.Gson;
+import com.pi4j.io.gpio.PinState;
+import org.dropco.smarthome.Main;
 import org.dropco.smarthome.database.Db;
 import org.dropco.smarthome.dto.NamedPort;
 import org.dropco.smarthome.watering.RainSensor;
@@ -65,6 +67,7 @@ public class WateringWebService  extends ServiceModeWebService {
         state.isRainy= RainSensor.isRaining();
         state.pumpRunning = WaterPumpFeedback.getRunning();
         state.warmEnough = WateringThreadManager.isWarmEnough();
+        state.wellWaterLevel = Main.pinManager.getInput("WELL_WATER_LEVEL").getState() == PinState.HIGH;
         return Response.ok(new Gson().toJson(state)).build();
     }
 
@@ -111,6 +114,7 @@ public class WateringWebService  extends ServiceModeWebService {
         private boolean warmEnough;
         private boolean isRainy;
         private boolean pumpRunning;
+        private boolean wellWaterLevel;
     }
 
 }
