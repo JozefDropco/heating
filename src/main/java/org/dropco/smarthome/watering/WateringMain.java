@@ -1,5 +1,6 @@
 package org.dropco.smarthome.watering;
 
+import com.pi4j.io.gpio.PinState;
 import org.dropco.smarthome.Main;
 import org.dropco.smarthome.database.Db;
 import org.dropco.smarthome.database.SettingsDao;
@@ -40,11 +41,13 @@ public class WateringMain {
         activeZones.forEach(port-> {
             StatsCollector.getInstance().collect(port.getName(), Main.pinManager.getOutput(port.getRefCd()));
         });
+        StatsCollector.getInstance().collect("Zavlažovanie - studňa: čas prítoku/počet", Main.pinManager.getInput("WELL_WATER_LEVEL"));
     }
 
     private static void configureServiceMode(Set<NamedPort> activeZones) {
         ServiceMode.addInput(new NamedPort(WaterPumpFeedback.getMicroServicePinKey(), "Stav čerpadla"), () ->  Main.pinManager.getInput(WaterPumpFeedback.getMicroServicePinKey()).getState() == WaterPumpFeedback.LOGICAL_HIGH_STATE);
         ServiceMode.addInput(new NamedPort(RainSensor.getMicroServicePinKey(), "Dažďový senzor"), () ->  Main.pinManager.getInput(RainSensor.getMicroServicePinKey()).getState() == RainSensor.RAIN_STATE);
+        ServiceMode.addInput(new NamedPort("WELL_WATER_LEVEL", "Prítok do studne"), () ->  Main.pinManager.getInput("WELL_WATER_LEVEL").getState() == PinState.HIGH);
         ServiceMode.addSubsriber(state-> {if (state) WateringThreadManager.stop();});
         activeZones.forEach(port-> {
             ServiceMode.addOutput(port, Main.pinManager::getOutput);
