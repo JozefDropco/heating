@@ -37,6 +37,12 @@ public class BoilerBlocker implements Runnable {
 
     @Override
     public void run() {
+        boolean boilerBlock = HeatingConfiguration.getCurrent().getBoilerBlock();
+        state.set(boilerBlock);
+        if (boilerBlock)
+            boilerBlockerRelay.startBlocking();
+        else
+            boilerBlockerRelay.stopBlocking();
         while (true) {
             if (!ServiceMode.isServiceMode()) {
                 if (oneTimeManual.get()) {
